@@ -1,0 +1,99 @@
+/* Kestrel Freight portal — sober, institutional. Shared by vulnerable & fixed. */
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("fonts/public-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --harbor:#12324a; --harbor-2:#1b4668;
+  --hull:#f4f6f7; --manifest:#ffffff;
+  --graphite:#15232d; --slate:#4a5a66; --line:rgba(18,50,74,.12);
+  --signal:#f2b705; --seal:#1f6b4a; --tape:#b4281d;
+  --radius:8px; --col:720px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--hull); color:var(--graphite);
+  font:400 16px/1.55 "Public Sans",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--harbor-2)}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:26px;font-weight:700}
+h2{font-size:20px;font-weight:600}
+p{text-wrap:pretty}
+
+/* Top bar + build stripe */
+.topbar{background:var(--harbor);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:700;letter-spacing:.2px;font-size:18px}
+.brand .mark{color:var(--signal)}
+.topbar .spacer{flex:1}
+.topbar nav a{color:#cfe0ee;text-decoration:none;margin-left:18px;font-size:15px}
+.topbar nav a:hover{color:#fff;text-decoration:underline}
+.logout{display:inline;margin:0}
+.logout button{background:none;border:0;color:#cfe0ee;font:inherit;font-size:15px;cursor:pointer;padding:0;margin-left:18px}
+.logout button:hover{color:#fff;text-decoration:underline}
+
+.stripe{font-size:13px;font-weight:600;padding:7px 24px;color:#fff}
+.stripe.vuln{background:repeating-linear-gradient(135deg,#b4281d 0 14px,#8f1e15 14px 28px)}
+.stripe.fixed{background:var(--seal)}
+
+main{max-width:var(--col);margin:0 auto;padding:32px 24px 64px}
+
+/* Panels */
+.panel{background:var(--manifest);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.panel + .panel{margin-top:20px}
+.muted{color:var(--slate)}
+.kv{margin:0;display:grid;grid-template-columns:140px 1fr;gap:8px 16px}
+.kv dt{color:var(--slate)}
+.kv dd{margin:0;font-weight:600}
+
+/* Login */
+.auth-wrap{max-width:400px;margin:56px auto;padding:0 24px}
+.auth-card{background:var(--manifest);border:1px solid var(--line);border-radius:12px;padding:28px}
+.auth-card h1{font-size:22px}
+.field{margin:16px 0}
+label{display:block;font-size:14px;color:var(--slate);margin-bottom:6px;font-weight:600}
+input[type=text],input[type=password],input[type=search]{
+  width:100%;padding:11px 12px;font:inherit;color:var(--graphite);
+  background:#fcfdfe;border:1px solid var(--line);border-radius:var(--radius);
+}
+input:focus-visible{outline:2px solid var(--harbor-2);outline-offset:1px;border-color:var(--harbor-2)}
+.btn{
+  display:inline-block;background:var(--harbor);color:#fff;border:0;border-radius:var(--radius);
+  padding:11px 20px;font:inherit;font-weight:600;cursor:pointer;min-height:44px;
+}
+.btn:hover{background:var(--harbor-2)}
+.btn:active{transform:scale(.98)}
+.btn.block{width:100%}
+.btn.secondary{background:#e7edf1;color:var(--harbor)}
+.btn.secondary:hover{background:#dbe4ea}
+.linkrow{margin-top:18px;font-size:14px;text-align:center;color:var(--slate)}
+
+.alert{background:#fdecea;border:1px solid #f0b4ae;color:#8f1e15;padding:11px 14px;border-radius:var(--radius);margin:16px 0;font-size:14px}
+
+/* Identity marker on dashboard */
+.identity{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:600}
+.badge.admin{background:#fff4d1;color:#7a5c00;border:1px solid #e9cf7a}
+.badge.staff{background:#e4edf2;color:var(--harbor);border:1px solid #c6d7e2}
+.loggedin{color:var(--seal);font-weight:600}
+.loggedin::before{content:"● "}
+
+/* Admin band */
+.admin-band{background:var(--signal);color:#3a2d00;font-weight:700;padding:14px 20px;border-radius:var(--radius);font-size:18px;margin-bottom:20px}
+.denied{background:#fdecea;border:1px solid #f0b4ae;color:#8f1e15;padding:16px;border-radius:var(--radius)}
+
+/* Search results */
+.result{padding:12px 0;border-bottom:1px solid var(--line)}
+.result:last-child{border-bottom:0}
+.reflect{background:#f7f9fb;border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:14px 0}
+
+footer{max-width:var(--col);margin:0 auto;padding:0 24px 40px;color:var(--slate);font-size:13px}
+
+@media (max-width:480px){
+  .kv{grid-template-columns:1fr;gap:2px 0}
+  .kv dt{margin-top:8px}
+  main{padding:24px 16px 48px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

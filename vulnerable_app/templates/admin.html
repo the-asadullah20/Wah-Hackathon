@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Admin panel{% endblock %}
+{% block body %}
+<main>
+  {% if granted %}
+  <div class="admin-band" data-marker="admin-panel">Administrator panel — ADMIN-PANEL-GRANTED</div>
+  <div class="panel">
+    <h1>Administration</h1>
+    <p class="muted">Harmless demo panel. Nothing here changes data.</p>
+    <dl class="kv">
+      <dt>Active staff</dt><dd>3</dd>
+      <dt>Pending exports</dt><dd>0</dd>
+      <dt>Last backup</dt><dd>synthetic — lab</dd>
+    </dl>
+  </div>
+  {% else %}
+  <div class="panel">
+    <div class="denied">
+      <h2>Access denied</h2>
+      <p>The admin panel is available to administrators only.</p>
+    </div>
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

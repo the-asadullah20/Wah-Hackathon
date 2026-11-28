@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Directory{% endblock %}
+{% block body %}
+<main>
+  <div class="panel">
+    <h1>Staff directory</h1>
+    <form method="get" action="{{ url_for('search') }}">
+      <div class="field">
+        <label for="q">Search by name</label>
+        <input type="search" id="q" name="q" value="{{ q }}" placeholder="e.g. Alice" autofocus>
+      </div>
+      <button class="btn" type="submit">Search</button>
+    </form>
+
+    {% if q %}
+    {# V5 fixed: autoescaping renders the query as text, not markup. #}
+    <div class="reflect" data-marker="reflection">Showing results for: {{ q }}</div>
+    {% if results %}
+      {% for r in results %}
+      <div class="result">
+        <b>{{ r['display_name'] }}</b>
+        <div class="muted">{{ r['email'] }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No staff member matched that name.</p>
+    {% endif %}
+    {% endif %}
+  </div>
+</main>
+{% endblock %}

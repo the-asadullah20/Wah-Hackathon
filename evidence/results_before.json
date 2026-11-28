@@ -1,0 +1,87 @@
+[
+  {
+    "id": "V1",
+    "name": "SQL injection",
+    "route": "POST /login",
+    "method": "POST",
+    "time": "2026-11-28 11:46:11",
+    "expected": "An injected login string cannot create an authenticated session.",
+    "observed": "Injected login signed in as 'morgan' (admin) with no valid password. Control login was correctly rejected.",
+    "status": "VULNERABLE",
+    "evidence": ", morgan&lt;/h1&gt;\n    &lt;div class=&quot;identity&quot; data-marker=&quot;identity&quot;\n         data-username=&quot;morgan&quot; data-ro",
+    "requests": 6,
+    "input": {
+      "inject": "' OR '1'='1' -- ",
+      "control_user": "alice",
+      "regression_user": "alice"
+    },
+    "build": "vulnerable"
+  },
+  {
+    "id": "V2",
+    "name": "Authentication bypass",
+    "route": "POST /quick-login",
+    "method": "POST",
+    "time": "2026-11-28 11:46:11",
+    "expected": "Quick-login requires a correct password; a missing one is rejected.",
+    "observed": "Quick-login granted a session for 'bob' (staff) with an empty password.",
+    "status": "VULNERABLE",
+    "evidence": "ack, bob&lt;/h1&gt;\n    &lt;div class=&quot;identity&quot; data-marker=&quot;identity&quot;\n         data-username=&quot;bob&quot; data-role=",
+    "requests": 2,
+    "input": {
+      "username": "bob",
+      "password": "(empty)"
+    },
+    "build": "vulnerable"
+  },
+  {
+    "id": "V3",
+    "name": "Privilege escalation",
+    "route": "GET /admin",
+    "method": "GET",
+    "time": "2026-11-28 11:46:11",
+    "expected": "A URL-supplied role is ignored; a standard user is denied the admin panel.",
+    "observed": "Standard user alice was denied the panel normally, but reached it by adding ?role=admin to the URL.",
+    "status": "VULNERABLE",
+    "evidence": "ker=&quot;admin-panel&quot;&gt;Administrator panel \u2014 ADMIN-PANEL-GRANTED&lt;/div&gt;\n  &lt;div class=&quot;panel&quot;&gt;\n    &lt;h1&gt;Adm",
+    "requests": 3,
+    "input": {
+      "as": "alice (staff)",
+      "tampered_role": "admin"
+    },
+    "build": "vulnerable"
+  },
+  {
+    "id": "V4",
+    "name": "IDOR",
+    "route": "GET /profile/<id>",
+    "method": "GET",
+    "time": "2026-11-28 11:46:11",
+    "expected": "A user can read only their own profile (or an admin may read any).",
+    "observed": "alice read another user's profile (id 3); the response contained bob@kestrel.test.",
+    "status": "VULNERABLE",
+    "evidence": "Lindqvist&lt;/dd&gt;\n      &lt;dt&gt;Email&lt;/dt&gt;&lt;dd&gt;bob@kestrel.test&lt;/dd&gt;\n      &lt;dt&gt;Role&lt;/dt&gt;&lt;dd&gt;staff&lt;/dd&gt;",
+    "requests": 3,
+    "input": {
+      "as": "alice (id 2)",
+      "target_id": 3
+    },
+    "build": "vulnerable"
+  },
+  {
+    "id": "V5",
+    "name": "Reflected XSS",
+    "route": "GET /search",
+    "method": "GET",
+    "time": "2026-11-28 11:46:11",
+    "expected": "An untrusted search value is escaped and rendered as text, not markup.",
+    "observed": "The marker was reflected as raw HTML. Reflection confirmed; confirm script execution manually in the browser.",
+    "status": "VULNERABLE",
+    "evidence": "arker=&quot;reflection&quot;&gt;Showing results for: &lt;b id=vs-marker&gt;VS-XSS-7731&lt;/b&gt;&lt;/div&gt;\n    \n      &lt;p class=&quot;muted&quot;&gt;No st",
+    "requests": 1,
+    "input": {
+      "marker": "<b id=vs-marker>VS-XSS-7731</b>"
+    },
+    "build": "vulnerable"
+  }
+]

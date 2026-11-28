@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Kestrel Freight{% endblock %} · Kestrel Freight</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='portal.css') }}">
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <span class="brand">Kestrel<span class="mark">·</span>Freight</span>
+      <span class="spacer"></span>
+      {% if me %}
+      <nav>
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('search') }}">Directory</a>
+        <a href="{{ url_for('admin') }}">Admin</a>
+        <form class="logout" method="post" action="{{ url_for('logout') }}">
+          <button type="submit">Sign out</button>
+        </form>
+      </nav>
+      {% endif %}
+    </div>
+    {% if build == 'fixed' %}
+      <div class="stripe fixed">Fixed build — remediated. Local lab use only.</div>
+    {% else %}
+      <div class="stripe vuln">Vulnerable build — intentionally insecure. Local lab use only.</div>
+    {% endif %}
+  </header>
+  {% block body %}{% endblock %}
+  <footer>Kestrel Freight staff portal · synthetic data · {{ build }} build · 127.0.0.1:5000</footer>
+</body>
+</html>

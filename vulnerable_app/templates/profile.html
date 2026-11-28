@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block body %}
+<main>
+  <div class="panel">
+    {% if profile %}
+    <h1>{{ profile['display_name'] }}</h1>
+    <dl class="kv" data-marker="profile" data-id="{{ profile['id'] }}">
+      <dt>Staff ID</dt><dd>KF-{{ '%04d' % profile['id'] }}</dd>
+      <dt>Name</dt><dd>{{ profile['display_name'] }}</dd>
+      <dt>Email</dt><dd>{{ profile['email'] }}</dd>
+      <dt>Role</dt><dd>{{ profile['role'] }}</dd>
+    </dl>
+    {% else %}
+    <h1>Profile not found</h1>
+    <p class="muted">No staff member has that ID.</p>
+    {% endif %}
+    <p style="margin-top:18px"><a href="{{ url_for('dashboard') }}">Back to dashboard</a></p>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+users.db
+pentest_tool/runs/state.json
+.venv/
+venv/
+*.log
+hackathon.zip

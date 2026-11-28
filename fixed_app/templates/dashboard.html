@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<main>
+  <div class="panel">
+    <p class="loggedin">Signed in</p>
+    <h1>Welcome back, {{ session['username'] }}</h1>
+    <div class="identity" data-marker="identity"
+         data-username="{{ session['username'] }}" data-role="{{ session['role'] }}">
+      <span>Account <b>{{ session['username'] }}</b></span>
+      <span class="badge {{ session['role'] }}">{{ session['role'] }}</span>
+    </div>
+    <p class="muted" style="margin-top:16px">
+      Open your <a href="{{ url_for('profile', user_id=session['uid']) }}">profile</a>,
+      browse the <a href="{{ url_for('search') }}">staff directory</a>,
+      {% if session['role'] == 'admin' %}or visit the <a href="{{ url_for('admin') }}">admin panel</a>.{% else %}or sign out when you're done.{% endif %}
+    </p>
+  </div>
+</main>
+{% endblock %}
